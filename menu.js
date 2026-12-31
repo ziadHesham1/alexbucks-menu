@@ -1,6 +1,7 @@
 const sections = document.querySelector("#menu-sections");
 const filters = document.querySelector(".filters");
 const search = document.querySelector("#search");
+const isStaffMenu = document.body.dataset.priceTier === "staff";
 let activeCategory = "all";
 
 const normalize = (value) => value.trim().toLowerCase().normalize("NFD")
@@ -60,11 +61,12 @@ function renderMenu() {
       const price = document.createElement("p");
       price.className = "price";
       const amount = document.createElement("span");
-      amount.textContent = product.price;
+      const displayPrice = isStaffMenu ? (product.staffPrice ?? product.price) : product.price;
+      amount.textContent = displayPrice;
       const currency = document.createElement("span");
       currency.className = "currency";
       currency.textContent = "ج.م";
-      price.setAttribute("aria-label", `${product.price} جنيه مصري`);
+      price.setAttribute("aria-label", `${displayPrice} جنيه مصري`);
       price.append(amount, " ", currency);
       card.append(name, price);
       grid.append(card);
