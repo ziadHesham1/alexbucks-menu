@@ -40,8 +40,8 @@ window.menuData = [
       },
       {
         name: "بالانس بروتين بافس بطعم جبنة حلوة",
-        price: 22,
-        staffPrice: 20,
+        price: 17,
+        staffPrice: 15,
         image: "assets/products/balance-cheese.png",
       },
       {
