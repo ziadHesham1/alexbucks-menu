@@ -74,7 +74,6 @@ function renderMenu() {
     sections.append(section);
   }
   document.querySelector("#empty-state").hidden = count > 0;
-  sections.classList.toggle("without-drinks", !sections.querySelector('[data-category="drinks"]'));
   document.querySelector("#result-status").textContent = `${count} منتج`;
 }
 

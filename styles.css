@@ -70,9 +70,6 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .filter.is-active:hover { background: var(--brand-dark); }
 .sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; align-items: start; }
 .category { min-width: 0; padding: 20px; background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); }
-.category[data-category="drinks"] { grid-column: 1; grid-row: 1 / span 2; }
-.category[data-category="snacks"], .category[data-category="cakes"] { grid-column: 2; }
-.sections.without-drinks > .category { grid-column: auto; }
 .sections > .category:only-child { grid-column: 1 / -1; grid-row: auto; }
 .category-title { display: flex; align-items: center; min-height: 50px; margin: 0; padding: 8px 12px; border-radius: 10px; color: var(--brand); background: var(--heading-background); font-size: 21px; font-weight: 700; line-height: 32px; }
 .product-grid { padding-top: 4px; }
