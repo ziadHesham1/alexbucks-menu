@@ -10,7 +10,7 @@ window.menuData = [
       {
         name: "مياه إيلانو 600 مل",
         price: 10,
-        staffPrice: 6,
+        staffPrice: 7,
         image: "assets/products/elano-600ml.png",
       },
 
