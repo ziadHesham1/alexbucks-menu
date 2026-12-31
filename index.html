@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf8f6" />
+    <title>AlexBucks | المنيو</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="products.js" defer></script>
+    <script src="menu.js" defer></script>
+  </head>
+  <body>
+    <main class="menu">
+      <header class="header">
+        <a class="brand" href="./" aria-label="AlexBucks — الصفحة الرئيسية">
+          <img class="brand-logo" src="logo.png" alt="AlexBucks — Coffee & More" width="1672" height="941" />
+        </a>
+        <h1>المنيو</h1>
+      </header>
+
+      <div class="toolbar">
+      <div class="search-field">
+        <label class="sr-only" for="search">ابحث عن منتج</label>
+        <input id="search" type="search" placeholder="ابحث عن منتج" autocomplete="off" />
+      </div>
+
+      <nav class="filters" aria-label="أقسام المنيو">
+        <button type="button" class="filter is-active" data-category="all" aria-pressed="true">الكل</button>
+      </nav>
+      </div>
+
+      <div id="menu-sections" class="sections"></div>
+      <p id="empty-state" class="empty-state" role="status" hidden>مفيش منتجات بالاسم ده. جرّب تبحث باسم تاني.</p>
+      <p id="result-status" class="sr-only" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+@font-face {
+  font-family: Cairo;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/cairo-500.ttf") format("truetype");
+}
+@font-face {
+  font-family: Cairo;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/cairo-600.ttf") format("truetype");
+}
+@font-face {
+  font-family: Cairo;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/cairo-700.ttf") format("truetype");
+}
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("assets/fonts/inter-800.ttf") format("truetype");
+}
+:root {
+  --brand: #ad2035;
+  --brand-dark: #921b2d;
+  --text: #242123;
+  --muted: #706b6c;
+  --border: #e7e1de;
+  --divider: #efe9e6;
+  --paper: #fff;
+  --background: #faf8f6;
+  --heading-background: #fbeff1;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+  font-family: Cairo, Tahoma, Arial, sans-serif;
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+.menu { max-width: 1440px; margin: 0 auto; padding: 34px clamp(32px, 7.78vw, 112px) 40px; }
+.header { display: flex; align-items: center; justify-content: space-between; min-height: 50px; margin-bottom: 24px; }
+.brand { display: block; position: relative; width: 240px; max-width: 70%; aspect-ratio: 3.2; overflow: hidden; }
+.brand-logo { display: block; position: absolute; width: 122%; height: auto; max-width: none; left: -11%; top: 50%; transform: translateY(-50%); }
+h1 { margin: 0; color: var(--muted); font-size: 20px; line-height: 30px; font-weight: 700; }
+.toolbar { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.search-field { width: 406px; max-width: 40%; }
+input[type="search"] { display: block; width: 100%; min-width: 0; height: 48px; padding: 0 16px; color: var(--text); background: var(--paper); border: 1px solid var(--border); border-radius: 12px; font-size: 15px; line-height: 24px; font-weight: 500; }
+input::placeholder { color: var(--muted); opacity: 1; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.filters { display: flex; align-items: center; gap: 10px; margin-block: 12px; }
+.filter { display: flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 42px; padding: 9px 18px; border: 1px solid var(--border); border-radius: 21px; color: var(--text); background: var(--paper); font-size: 14px; line-height: 22px; font-weight: 700; white-space: nowrap; transition: background .15s, border-color .15s; }
+.filter[data-category="all"] { min-width: 66px; }
+.filter[data-category="drinks"] { min-width: 110px; }
+.filter[data-category="snacks"] { min-width: 88px; }
+.filter[data-category="cakes"] { min-width: 125px; }
+.filter:hover { border-color: var(--brand); background: var(--heading-background); }
+.filter.is-active { color: var(--paper); background: var(--brand); border-color: var(--brand); }
+.filter.is-active:hover { background: var(--brand-dark); }
+.sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; align-items: start; }
+.category { min-width: 0; padding: 20px; background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); }
+.category[data-category="drinks"] { grid-column: 1; grid-row: 1 / span 2; }
+.category[data-category="snacks"], .category[data-category="cakes"] { grid-column: 2; }
+.sections.without-drinks > .category { grid-column: auto; }
+.sections > .category:only-child { grid-column: 1 / -1; grid-row: auto; }
+.category-title { display: flex; align-items: center; min-height: 50px; margin: 0; padding: 8px 12px; border-radius: 10px; color: var(--brand); background: var(--heading-background); font-size: 21px; font-weight: 700; line-height: 32px; }
+.product-grid { padding-top: 4px; }
+.product { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 88px; padding: 12px 0; }
+.product-image { display: block; width: 64px; height: 64px; object-fit: contain; border-radius: 6px; }
+.product-image[hidden] { display: none; }
+.product + .product { border-top: 1px solid var(--divider); }
+.product h3 { grid-column: 2; min-width: 0; margin: 0; font-size: 16px; font-weight: 600; line-height: 26px; overflow-wrap: anywhere; }
+.price { display: flex; grid-column: 3; direction: ltr; align-items: center; gap: 4px; margin: 0; color: var(--brand); font-size: 19px; font-weight: 700; line-height: 29px; }
+.currency { direction: rtl; font-size: 12px; font-weight: 600; line-height: 20px; }
+.empty-state { padding: 50px 20px; color: var(--muted); text-align: center; line-height: 1.8; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 900px) {
+  .menu { padding: 24px 20px; }
+  .header { min-height: 42px; margin-bottom: 16px; }
+  .brand { width: 190px; }
+  h1 { font-size: 17px; line-height: 27px; }
+  .toolbar { display: flex; flex-direction: column; align-items: stretch; gap: 16px; margin-bottom: 16px; }
+  .search-field { width: 100%; max-width: none; }
+  .filters { gap: 6px; overflow-x: auto; padding: 3px; margin-inline: -3px; }
+  .filter { padding: 9px 8px; }
+  .filter[data-category="all"] { min-width: 53px; }
+  .filter[data-category="drinks"] { min-width: 91px; }
+  .filter[data-category="snacks"] { min-width: 68px; }
+  .filter[data-category="cakes"] { min-width: 110px; }
+  .sections { display: flex; flex-direction: column; gap: 14px; }
+  .category { width: 100%; padding: 14px; }
+  .category-title { min-height: 48px; font-size: 19px; line-height: 30px; }
+  .product { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; }
+  .product-image { width: 56px; height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .filter { transition: none; } }
