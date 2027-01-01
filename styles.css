@@ -68,15 +68,37 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .filter:hover { border-color: var(--brand); background: var(--heading-background); }
 .filter.is-active { color: var(--paper); background: var(--brand); border-color: var(--brand); }
 .filter.is-active:hover { background: var(--brand-dark); }
-.sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; align-items: start; }
+.sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; align-items: stretch; }
 .category { min-width: 0; padding: 20px; background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); }
 .sections > .category:only-child { grid-column: 1 / -1; grid-row: auto; }
+.category[data-category="cakes"] { grid-column: 1 / -1; }
 .category-title { display: flex; align-items: center; min-height: 50px; margin: 0; padding: 8px 12px; border-radius: 10px; color: var(--brand); background: var(--heading-background); font-size: 21px; font-weight: 700; line-height: 32px; }
 .product-grid { padding-top: 4px; }
 .product { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 88px; padding: 12px 0; }
 .product-image { display: block; width: 64px; height: 64px; object-fit: contain; border-radius: 6px; }
 .product-image[hidden] { display: none; }
 .product + .product { border-top: 1px solid var(--divider); }
+@media (min-width: 601px) {
+  .category[data-category="cakes"] .product-grid,
+  .sections > .category:only-child .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--product-rows), minmax(88px, auto));
+    grid-auto-flow: column;
+    column-gap: 24px;
+    position: relative;
+  }
+  .category[data-category="cakes"] .product-grid::after,
+  .sections > .category:only-child .product-grid::after {
+    content: "";
+    position: absolute;
+    inset-block: 4px 0;
+    inset-inline-start: 50%;
+    border-inline-start: 1px solid var(--divider);
+  }
+  .category[data-category="cakes"] .is-column-start,
+  .sections > .category:only-child .is-column-start { border-top: 0; }
+}
 .product h3 { grid-column: 2; min-width: 0; margin: 0; font-size: 16px; font-weight: 600; line-height: 26px; overflow-wrap: anywhere; }
 .price { display: flex; grid-column: 3; direction: ltr; align-items: center; gap: 4px; margin: 0; color: var(--brand); font-size: 19px; font-weight: 700; line-height: 29px; }
 .currency { direction: rtl; font-size: 12px; font-weight: 600; line-height: 20px; }
@@ -95,10 +117,13 @@ input::placeholder { color: var(--muted); opacity: 1; }
   .filter[data-category="drinks"] { min-width: 91px; }
   .filter[data-category="snacks"] { min-width: 68px; }
   .filter[data-category="cakes"] { min-width: 110px; }
-  .sections { display: flex; flex-direction: column; gap: 14px; }
+  .sections { gap: 14px; }
   .category { width: 100%; padding: 14px; }
   .category-title { min-height: 48px; font-size: 19px; line-height: 30px; }
   .product { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; }
   .product-image { width: 56px; height: 56px; }
+}
+@media (max-width: 600px) {
+  .sections { display: flex; flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) { .filter { transition: none; } }

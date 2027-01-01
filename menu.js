@@ -38,10 +38,13 @@ function renderMenu() {
     heading.textContent = category.name;
     const grid = document.createElement("div");
     grid.className = "product-grid";
+    const columnRows = Math.ceil(products.length / 2);
+    grid.style.setProperty("--product-rows", columnRows);
 
-    for (const product of products) {
+    for (const [index, product] of products.entries()) {
       const card = document.createElement("article");
       card.className = "product";
+      if (index === columnRows) card.classList.add("is-column-start");
       if (product.image) {
         const image = document.createElement("img");
         image.className = "product-image";
